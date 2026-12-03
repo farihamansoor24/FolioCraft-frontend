@@ -54,6 +54,7 @@ api.interceptors.response.use(
     const isAuthEndpoint =
       requestUrl.includes('/auth/login') ||
       requestUrl.includes('/auth/signup') ||
+      requestUrl.includes('/auth/session') ||
       requestUrl.includes('/auth/me');
 
     if (status === 401 && !isAuthEndpoint && typeof onUnauthorizedCallback === 'function') {
@@ -69,6 +70,7 @@ export const authAPI = {
   signup: (payload) => api.post('/auth/signup', payload),
   login: (payload) => api.post('/auth/login', payload),
   logout: () => api.post('/auth/logout'),
+  session: () => api.get('/auth/session'),
   me: () => api.get('/auth/me'),
 };
 
